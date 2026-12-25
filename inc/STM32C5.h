@@ -8,6 +8,7 @@
 #include "STM32C5Pin.h"
 #include "STM32C5I2C.h"
 #include "STM32C5SPI.h"
+#include "STM32C5Serial.h"
 #include "STM32C5Battery.h"
 #include "STM32C5HeatedIMU.h"
 #include "STM32C5FDCAN.h"
