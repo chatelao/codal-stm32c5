@@ -3,7 +3,7 @@
     "processor": "STM32C5A3CG",
     "architecture": "CORTEX_M33",
     "toolchain": "ARM_GCC",
-    "snapshot_version": "v0.0.2",
+    "snapshot_version": "v0.0.3",
     "post_process": "",
     "pre_process": "",
     "generate_bin": true,

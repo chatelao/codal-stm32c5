@@ -165,7 +165,7 @@ int target_random(int max) {
     return max > 0 ? (int)(state % (uint32_t)max) : 0;
 }
 
-void target_panic(int statusCode) {
+__attribute__((weak)) void target_panic(int statusCode) {
     __disable_irq();
     (void)statusCode;
     while (1) {

@@ -39,8 +39,7 @@ STM32C5LowLevelTimer::STM32C5LowLevelTimer()
     LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_TIM5);
 
     TIM5->CR1 = 0;
-    extern uint32_t SystemCoreClock;
-    uint32_t psc = SystemCoreClock / (clockSpeedKHz * 1000UL);
+    uint32_t psc = ::SystemCoreClock / (clockSpeedKHz * 1000UL);
     TIM5->PSC = (psc > 0) ? (psc - 1) : 0;
     TIM5->ARR = 0xFFFFFFFFUL;
     TIM5->EGR = TIM_EGR_UG;
@@ -132,8 +131,7 @@ uint32_t STM32C5LowLevelTimer::captureCounter() {
 int STM32C5LowLevelTimer::setClockSpeed(uint32_t speedKHz) {
     if (speedKHz == 0) return DEVICE_INVALID_PARAMETER;
     clockSpeedKHz = speedKHz;
-    extern uint32_t SystemCoreClock;
-    uint32_t psc = SystemCoreClock / (clockSpeedKHz * 1000UL);
+    uint32_t psc = ::SystemCoreClock / (clockSpeedKHz * 1000UL);
     TIM5->PSC = (psc > 0) ? (psc - 1) : 0;
     TIM5->EGR = TIM_EGR_UG;
     return DEVICE_OK;

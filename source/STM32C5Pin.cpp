@@ -164,8 +164,7 @@ int STM32C5Pin::setAnalogValue(int value) {
     }
     LL_GPIO_SetPinSpeed(g, p, LL_GPIO_SPEED_FREQ_HIGH);
 
-    extern uint32_t SystemCoreClock;
-    uint32_t psc = (SystemCoreClock / 1000000UL);
+    uint32_t psc = (::SystemCoreClock / 1000000UL);
     if (psc > 0) psc -= 1;
     uint32_t arr = (pwmPeriodUs > 1) ? (pwmPeriodUs - 1) : 1;
     uint32_t ccr = ((uint64_t)value * (arr + 1)) / 1023ULL;
