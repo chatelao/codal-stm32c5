@@ -1,9 +1,17 @@
 # Implementation Plan: Add Seeed Studio XIAO STM32C5 to the Ecosystem
 
 > [!IMPORTANT]
-> **Status:** Revised Proposal / Architecture Plan (updated after technical review; no code implemented).
-> **Intended Reviewers:** `neon` / `carbon`
-> **Scope:** New `chatelao/codal-stm32c5` repo + `pxt-common-packages` + `pxt-maker` (+ optional `pxt` polish and optional `qemu` emulation).
+> **Status:** Phase 1 **Complete** (`codal-stm32c5@v0.1.0`, `pxt-common-packages`, `pxt-maker`, GitHub Actions CI + Unicorn Cortex-M33 E2E emulation passing). Phase 2 **In Progress** (CODAL `STM32C5Battery`, `STM32C5HeatedIMU`, `STM32C5FDCAN`, MakeCode `libs/can` + `libs/can---stm32c5`, and Renode `.repl`/`.robot` scaffolding landed).
+> **Scope:** `chatelao/codal-stm32c5` + `chatelao/pxt-common-packages` + `chatelao/pxt-maker` (Unicorn + Renode emulation; `chatelao/qemu` not modified).
+>
+> ### Implementation Progress Snapshot
+> - **Done (Phase 1):** `codal-stm32c5` (trimmed CMSIS_6 + ST `stm32c5xx-dfp`/LL `2.2.0`, 144 MHz HSIS + 4WS FLASH + ICACHE, 98-IRQ startup + `SCB->VTOR`, 4-arg Cortex-M33 `swap_context`, safe boot defaults `PB14=HIGH`/`PA8=LOW`/`PA15=LOW`, `STM32C5Pin` GPIO/ADC1/TIM1+TIM2 PWM, `STM32C5LowLevelTimer` TIM5, `STM32C5I2C`, `STM32C5SPI`); `pxt-common-packages/libs/core---stm32c5` (`DEV_NUM_PINS=80`, UB-safe `IS_ANALOG_PIN`); `pxt-maker` (`variants.stm32c5`, `seeed-xiao-stm32c5`, docs, SVGs, `xiao-stm32c5-verify.js`, `gh-pages.yml`, `stm32c5-ci.yml`).
+> - **Done (Phase 2a & Emulation):** `STM32C5Battery` (`PA15`/`PA4`), `STM32C5HeatedIMU` (`LSM6DS3TR-C` @ `I2C2` `0x6A` + `PA8` heater PID with 60% duty cap & 55.0 °C hard cutoff), `STM32C5FDCAN` (Bosch M_CAN `FDCAN2`/`FDCAN1`, Classical + FD + loopback, `PB14` standby), `pxt-common-packages` + `pxt-maker` `libs/can` & `libs/can---stm32c5`, Unicorn 2.1.4 Cortex-M33 E2E firmware test (`tests/e2e-xiao-stm32c5-blink` + `tests/emu-xiao-stm32c5.py --expect-app`), and Renode platform/Robot test (`tests/renode/xiao_stm32c5.{repl,robot}`).
+> - **Remaining (Phase 2b & Phase 3):**
+>   1. MakeCode IMU (`libs/accelerometer` / `gyroscope` / heated-IMU) and Battery packages + simulator UI panels.
+>   2. Expose rear pogo pads (`D11`–`D15`) in `seeed-xiao-stm32c5/device.d.ts` & `board.json` and add `STM32C5Serial` (`codal::Serial`) + `libs/serial` wiring if UART blocks are needed.
+>   3. Wire `antmicro/renode-test-action` job into `.github/workflows/stm32c5-ci.yml` to run `tests/renode/xiao_stm32c5.robot` (testing `CAN.MCAN2`, `I2C2` IMU, timers) in CI alongside Unicorn.
+>   4. Schematic-gated: 16 MB external NOR Flash (`XSPI`/`SNORFS`), 64 KB user data flash `settings` backend, USB 2.0 FS CDC / 1200-bps bootloader touch, and physical XIAO STM32C5 hardware verification.
 
 ---
 
