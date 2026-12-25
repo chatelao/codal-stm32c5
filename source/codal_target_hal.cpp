@@ -113,14 +113,12 @@ void target_disable_irq() {
     irq_nest_count++;
 }
 
-int target_enable_irqn(IRQn_Type irqn) {
-    NVIC_EnableIRQ(irqn);
-    return 0;
+void target_enable_irqn(int32_t irqn) {
+    NVIC_EnableIRQ((IRQn_Type)irqn);
 }
 
-int target_disable_irqn(IRQn_Type irqn) {
-    NVIC_DisableIRQ(irqn);
-    return 0;
+void target_disable_irqn(int32_t irqn) {
+    NVIC_DisableIRQ((IRQn_Type)irqn);
 }
 
 void target_reset() {
@@ -161,10 +159,10 @@ int target_seed_random(uint32_t) {
     return 0;
 }
 
-uint32_t target_random(uint32_t max) {
+int target_random(int max) {
     static uint32_t state = 0xC5A3C5A3U;
     state = state * 1664525U + 1013904223U;
-    return max ? (state % max) : 0;
+    return max > 0 ? (int)(state % (uint32_t)max) : 0;
 }
 
 void target_panic(int statusCode) {
@@ -179,8 +177,8 @@ void target_scheduler_idle() {
     __WFI();
 }
 
-void *fiber_initial_stack_base() {
-    return (void *)&__StackTop;
+PROCESSOR_WORD_TYPE fiber_initial_stack_base() {
+    return (PROCESSOR_WORD_TYPE)&__StackTop;
 }
 
 void *tcb_allocate() {
