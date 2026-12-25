@@ -56,7 +56,12 @@ int STM32C5Serial::enableInterrupt(SerialInterruptType t) {
     if (t == RxInterrupt) {
         usart->CR1 |= USART_CR1_RXNEIE;
     } else if (t == TxInterrupt) {
+        target_disable_irq();
         usart->CR1 |= USART_CR1_TXEIE;
+        while ((usart->CR1 & USART_CR1_TXEIE) && (usart->ISR & USART_ISR_TXE)) {
+            dataTransmitted();
+        }
+        target_enable_irq();
     }
     return DEVICE_OK;
 }
