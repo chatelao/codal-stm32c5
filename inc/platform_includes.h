@@ -20,6 +20,8 @@
 #include "stm32c5xx_ll_tim.h"
 #include "stm32c5xx_ll_usart.h"
 #include "stm32c5xx_ll_adc.h"
+#include "stm32c5xx_ll_comp.h"
+#include "stm32c5xx_ll_dac.h"
 #include "stm32c5xx_ll_i2c.h"
 #include "stm32c5xx_ll_spi.h"
 

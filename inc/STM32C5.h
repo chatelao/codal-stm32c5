@@ -12,6 +12,7 @@
 #include "STM32C5Battery.h"
 #include "STM32C5HeatedIMU.h"
 #include "STM32C5FDCAN.h"
+#include "STM32C5Analog.h"
 
 extern "C" {
 void stm32c5_clock_init(void);
